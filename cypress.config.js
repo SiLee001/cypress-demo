@@ -1,14 +1,15 @@
 const { defineConfig } = require('cypress');
-const axios = require('axios');   // <- MUST BE HERE
+const axios = require('axios');
 
 module.exports = defineConfig({
+  projectId: "wnanfh",
+
   e2e: {
     setupNodeEvents(on, config) {
 
       on('task', {
 
         async login() {
-
           const response = await axios.post(
             'https://dummyjson.com/auth/login',
             {
@@ -22,6 +23,7 @@ module.exports = defineConfig({
 
       });
 
+      return config; // ✅ IMPORTANT (THIS FIXES CLOUD ISSUE)
     },
   },
 });
